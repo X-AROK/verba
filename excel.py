@@ -98,11 +98,14 @@ class ExcelDocument:
 
     def __get_pics(self, product: ProductWithDetail):
         busket = product.detail.busket
+        vol = product.id // 100_000
+        part = product.id // 1_000
+
 
         pic_urls: list[str] = []
 
         for i in range(1, product.pics + 1):
-            url = f"https://basket-{busket:02}.wbbasket.ru/vol8200/part820027/820027232/images/big/{i}.webp"
+            url = f"https://basket-{busket:02}.wbbasket.ru/vol{vol}/part{part}/{product.id}/images/big/{i}.webp"
             pic_urls.append(url)
 
         return ", ".join(pic_urls)
